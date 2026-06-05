@@ -1,0 +1,749 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ali Hany's Birthday 🎉</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500&family=Bebas+Neue&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --gold: #f5c842;
+    --gold2: #ffdd77;
+    --dark: #0a0a0f;
+    --dark2: #12121a;
+    --purple: #9b59f7;
+    --pink: #ff4fa3;
+    --teal: #00e5c3;
+    --white: #f0eefc;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--dark);
+    color: var(--white);
+    font-family: 'DM Sans', sans-serif;
+    overflow-x: hidden;
+    cursor: none;
+  }
+
+  /* Custom cursor */
+  .cursor {
+    width: 12px; height: 12px;
+    background: var(--gold);
+    border-radius: 50%;
+    position: fixed;
+    pointer-events: none;
+    z-index: 9999;
+    transform: translate(-50%, -50%);
+    transition: transform 0.1s, width 0.3s, height 0.3s, background 0.3s;
+    mix-blend-mode: difference;
+  }
+  .cursor-ring {
+    width: 36px; height: 36px;
+    border: 1.5px solid var(--gold);
+    border-radius: 50%;
+    position: fixed;
+    pointer-events: none;
+    z-index: 9998;
+    transform: translate(-50%, -50%);
+    transition: left 0.12s ease, top 0.12s ease, width 0.3s, height 0.3s;
+    opacity: 0.6;
+  }
+
+  /* Particle canvas */
+  #particles { position: fixed; inset: 0; z-index: 0; pointer-events: none; }
+
+  /* ── HERO ── */
+  .hero {
+    position: relative;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 2rem;
+    overflow: hidden;
+    z-index: 1;
+  }
+
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 80% 60% at 50% 30%, rgba(155,89,247,0.18) 0%, transparent 70%),
+      radial-gradient(ellipse 50% 40% at 80% 80%, rgba(255,79,163,0.14) 0%, transparent 60%),
+      radial-gradient(ellipse 40% 50% at 10% 60%, rgba(0,229,195,0.10) 0%, transparent 60%);
+    z-index: 0;
+  }
+
+  .noise-overlay {
+    position: absolute;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+    z-index: 0;
+    pointer-events: none;
+  }
+
+  /* Floating shapes */
+  .shape {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(60px);
+    animation: floatShape 8s ease-in-out infinite alternate;
+    pointer-events: none;
+  }
+  .shape-1 { width:320px;height:320px;background:rgba(155,89,247,0.22);top:-80px;left:-60px;animation-delay:0s; }
+  .shape-2 { width:260px;height:260px;background:rgba(255,79,163,0.18);bottom:-60px;right:-40px;animation-delay:-3s; }
+  .shape-3 { width:180px;height:180px;background:rgba(0,229,195,0.15);top:40%;left:80%;animation-delay:-5s; }
+  .shape-4 { width:140px;height:140px;background:rgba(245,200,66,0.12);top:20%;right:15%;animation-delay:-2s; }
+
+  @keyframes floatShape {
+    from { transform: translate(0,0) scale(1); }
+    to   { transform: translate(20px,30px) scale(1.08); }
+  }
+
+  /* Ribbon */
+  .ribbon {
+    position: relative; z-index: 2;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.7rem;
+    font-weight: 500;
+    letter-spacing: 0.35em;
+    text-transform: uppercase;
+    color: var(--gold);
+    background: rgba(245,200,66,0.10);
+    border: 1px solid rgba(245,200,66,0.30);
+    padding: 0.45rem 1.4rem;
+    border-radius: 100px;
+    margin-bottom: 2rem;
+    animation: fadeSlideDown 0.8s ease both;
+  }
+
+  /* Name */
+  .hero-name {
+    position: relative; z-index: 2;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(5rem, 16vw, 13rem);
+    line-height: 0.92;
+    letter-spacing: 0.02em;
+    background: linear-gradient(135deg, #fff 0%, var(--gold2) 40%, var(--pink) 80%, var(--purple) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    animation: fadeSlideUp 0.9s ease 0.2s both;
+    text-shadow: none;
+  }
+
+  .hero-birthday {
+    position: relative; z-index: 2;
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.1rem, 3vw, 1.6rem);
+    font-style: italic;
+    color: rgba(240,238,252,0.75);
+    margin-top: 0.5rem;
+    animation: fadeSlideUp 0.9s ease 0.4s both;
+    letter-spacing: 0.05em;
+  }
+
+  /* Date card */
+  .date-card {
+    position: relative; z-index: 2;
+    margin-top: 3rem;
+    display: flex; gap: 1.5rem; flex-wrap: wrap; justify-content: center;
+    animation: fadeSlideUp 0.9s ease 0.6s both;
+  }
+  .date-chip {
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.12);
+    backdrop-filter: blur(12px);
+    border-radius: 16px;
+    padding: 1.2rem 2rem;
+    text-align: center;
+    min-width: 110px;
+  }
+  .date-chip .value {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 2.8rem;
+    line-height: 1;
+    color: var(--gold);
+  }
+  .date-chip .label {
+    font-size: 0.65rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: rgba(240,238,252,0.5);
+    margin-top: 0.3rem;
+  }
+
+  /* Countdown */
+  .countdown-section {
+    position: relative; z-index: 2;
+    margin-top: 2.5rem;
+    animation: fadeSlideUp 0.9s ease 0.8s both;
+  }
+  .countdown-label {
+    font-size: 0.65rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: rgba(240,238,252,0.4);
+    margin-bottom: 0.9rem;
+  }
+  .countdown {
+    display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;
+  }
+  .c-box {
+    text-align: center; min-width: 70px;
+  }
+  .c-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 3rem;
+    line-height: 1;
+    color: var(--white);
+    background: rgba(155,89,247,0.15);
+    border: 1px solid rgba(155,89,247,0.3);
+    border-radius: 12px;
+    padding: 0.4rem 0.8rem;
+    display: block;
+    min-width: 70px;
+    transition: background 0.3s;
+  }
+  .c-unit {
+    font-size: 0.6rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: rgba(240,238,252,0.4);
+    margin-top: 0.4rem;
+  }
+
+  /* CTA */
+  .cta-btn {
+    position: relative; z-index: 2;
+    margin-top: 3rem;
+    display: inline-flex; align-items: center; gap: 0.6rem;
+    background: linear-gradient(135deg, var(--purple), var(--pink));
+    color: #fff;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.9rem;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    padding: 1rem 2.4rem;
+    border-radius: 100px;
+    border: none;
+    cursor: pointer;
+    text-decoration: none;
+    animation: fadeSlideUp 0.9s ease 1s both;
+    transition: transform 0.2s, box-shadow 0.2s;
+    box-shadow: 0 8px 30px rgba(155,89,247,0.4);
+  }
+  .cta-btn:hover {
+    transform: translateY(-3px) scale(1.03);
+    box-shadow: 0 16px 40px rgba(155,89,247,0.55);
+  }
+  .cta-btn span { font-size: 1.2rem; }
+
+  /* Scroll hint */
+  .scroll-hint {
+    position: absolute; bottom: 2.5rem; left: 50%; transform: translateX(-50%);
+    z-index: 2; display: flex; flex-direction: column; align-items: center; gap: 0.5rem;
+    opacity: 0.35; animation: bounce 2s ease infinite;
+  }
+  .scroll-hint span { font-size: 0.6rem; letter-spacing: 0.2em; text-transform: uppercase; }
+  .scroll-line { width: 1px; height: 40px; background: linear-gradient(to bottom, var(--gold), transparent); }
+  @keyframes bounce { 0%,100%{transform:translateX(-50%) translateY(0)} 50%{transform:translateX(-50%) translateY(8px)} }
+
+  /* ── DETAILS SECTION ── */
+  .details {
+    position: relative; z-index: 1;
+    padding: 7rem 2rem;
+    max-width: 900px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 2rem;
+  }
+
+  .detail-card {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.09);
+    border-radius: 24px;
+    padding: 2.2rem;
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.3s, border-color 0.3s;
+  }
+  .detail-card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, rgba(155,89,247,0.06), transparent);
+    border-radius: inherit;
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+  .detail-card:hover { transform: translateY(-6px); border-color: rgba(155,89,247,0.35); }
+  .detail-card:hover::before { opacity: 1; }
+
+  .card-icon {
+    font-size: 2rem; margin-bottom: 1rem;
+    display: inline-block;
+    animation: wiggle 3s ease infinite;
+  }
+  @keyframes wiggle { 0%,100%{transform:rotate(-5deg)} 50%{transform:rotate(5deg)} }
+
+  .card-title {
+    font-size: 0.65rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 0.5rem;
+  }
+  .card-value {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--white);
+    line-height: 1.3;
+  }
+  .card-sub {
+    font-size: 0.82rem;
+    color: rgba(240,238,252,0.5);
+    margin-top: 0.3rem;
+  }
+
+  /* ── MESSAGE SECTION ── */
+  .message-section {
+    position: relative; z-index: 1;
+    padding: 4rem 2rem 8rem;
+    text-align: center;
+    max-width: 700px;
+    margin: 0 auto;
+  }
+
+  .section-eyebrow {
+    font-size: 0.65rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--teal);
+    margin-bottom: 1.5rem;
+  }
+
+  .message-text {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.3rem, 3vw, 2rem);
+    font-style: italic;
+    line-height: 1.6;
+    color: rgba(240,238,252,0.85);
+  }
+
+  .message-text strong {
+    font-style: normal;
+    color: var(--gold2);
+  }
+
+  /* ── RSVP SECTION ── */
+  .rsvp-section {
+    position: relative; z-index: 1;
+    padding: 5rem 2rem 8rem;
+    text-align: center;
+  }
+
+  .rsvp-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(3rem, 9vw, 6rem);
+    background: linear-gradient(90deg, var(--teal), var(--purple));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 0.5rem;
+    letter-spacing: 0.05em;
+  }
+
+  .rsvp-sub {
+    color: rgba(240,238,252,0.5);
+    font-size: 0.9rem;
+    margin-bottom: 3rem;
+  }
+
+  .rsvp-buttons {
+    display: flex; gap: 1.2rem; justify-content: center; flex-wrap: wrap;
+  }
+
+  .rsvp-yes {
+    background: linear-gradient(135deg, var(--teal), #00b3a0);
+    color: #0a0a0f;
+    font-weight: 700;
+    font-size: 0.9rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 1.1rem 2.6rem;
+    border-radius: 100px;
+    border: none;
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s;
+    box-shadow: 0 8px 25px rgba(0,229,195,0.3);
+    font-family: 'DM Sans', sans-serif;
+  }
+  .rsvp-yes:hover { transform: translateY(-3px); box-shadow: 0 16px 35px rgba(0,229,195,0.45); }
+
+  .rsvp-no {
+    background: transparent;
+    color: rgba(240,238,252,0.6);
+    font-size: 0.9rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 1.1rem 2.6rem;
+    border-radius: 100px;
+    border: 1px solid rgba(255,255,255,0.15);
+    cursor: pointer;
+    transition: transform 0.2s, border-color 0.2s, color 0.2s;
+    font-family: 'DM Sans', sans-serif;
+  }
+  .rsvp-no:hover { transform: translateY(-3px); border-color: rgba(255,255,255,0.3); color: var(--white); }
+
+  /* RSVP Modal */
+  .modal-overlay {
+    position: fixed; inset: 0;
+    background: rgba(0,0,0,0.75);
+    backdrop-filter: blur(8px);
+    z-index: 1000;
+    display: flex; align-items: center; justify-content: center;
+    padding: 1.5rem;
+    opacity: 0; pointer-events: none; transition: opacity 0.3s;
+  }
+  .modal-overlay.open { opacity: 1; pointer-events: all; }
+
+  .modal {
+    background: var(--dark2);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 28px;
+    padding: 3rem 2.5rem;
+    max-width: 420px;
+    width: 100%;
+    text-align: center;
+    transform: scale(0.9);
+    transition: transform 0.3s;
+    position: relative;
+  }
+  .modal-overlay.open .modal { transform: scale(1); }
+
+  .modal-icon { font-size: 3rem; margin-bottom: 1rem; display: block; }
+  .modal-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 2.2rem;
+    color: var(--gold);
+    margin-bottom: 0.5rem;
+    letter-spacing: 0.05em;
+  }
+  .modal-text {
+    font-size: 0.95rem;
+    color: rgba(240,238,252,0.65);
+    line-height: 1.6;
+    margin-bottom: 2rem;
+  }
+  .modal-close {
+    background: linear-gradient(135deg, var(--purple), var(--pink));
+    color: #fff;
+    border: none;
+    padding: 0.9rem 2.2rem;
+    border-radius: 100px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.85rem;
+    font-weight: 600;
+    cursor: pointer;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    position: relative; z-index: 1;
+    text-align: center;
+    padding: 2rem;
+    font-size: 0.75rem;
+    color: rgba(240,238,252,0.25);
+    letter-spacing: 0.1em;
+    border-top: 1px solid rgba(255,255,255,0.05);
+  }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeSlideDown {
+    from { opacity:0; transform: translateY(-20px); }
+    to   { opacity:1; transform: translateY(0); }
+  }
+  @keyframes fadeSlideUp {
+    from { opacity:0; transform: translateY(30px); }
+    to   { opacity:1; transform: translateY(0); }
+  }
+
+  /* Confetti burst */
+  .confetti-piece {
+    position: fixed;
+    width: 10px; height: 10px;
+    pointer-events: none;
+    z-index: 9000;
+    border-radius: 2px;
+    animation: confettiFall linear forwards;
+  }
+  @keyframes confettiFall {
+    0%   { transform: translate(0,0) rotate(0deg); opacity:1; }
+    100% { transform: translate(var(--dx), var(--dy)) rotate(var(--rot)); opacity:0; }
+  }
+
+  /* Glitter dots around name */
+  .glitter {
+    position: absolute; border-radius: 50%;
+    pointer-events: none; z-index: 3;
+    animation: glitterAnim 2s ease infinite alternate;
+  }
+  @keyframes glitterAnim {
+    0%   { opacity:0.2; transform: scale(0.8); }
+    100% { opacity:1;   transform: scale(1.4); }
+  }
+</style>
+</head>
+<body>
+
+<!-- Custom cursor -->
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<!-- Particle canvas -->
+<canvas id="particles"></canvas>
+
+<!-- ─── HERO ─── -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="noise-overlay"></div>
+  <div class="shape shape-1"></div>
+  <div class="shape shape-2"></div>
+  <div class="shape shape-3"></div>
+  <div class="shape shape-4"></div>
+
+  <div class="ribbon">✦ You're Invited ✦</div>
+
+  <h1 class="hero-name">ALI HANY</h1>
+  <p class="hero-birthday">is turning another year fabulous</p>
+
+  <div class="date-card">
+    <div class="date-chip">
+      <div class="value">06</div>
+      <div class="label">June</div>
+    </div>
+    <div class="date-chip">
+      <div class="value">2025</div>
+      <div class="label">Year</div>
+    </div>
+    <div class="date-chip">
+      <div class="value">12AM</div>
+      <div class="label">Midnight</div>
+    </div>
+  </div>
+
+  <div class="countdown-section">
+    <p class="countdown-label">Time Until the Party</p>
+    <div class="countdown">
+      <div class="c-box"><span class="c-num" id="cd-h">00</span><div class="c-unit">Hours</div></div>
+      <div class="c-box"><span class="c-num" id="cd-m">00</span><div class="c-unit">Mins</div></div>
+      <div class="c-box"><span class="c-num" id="cd-s">00</span><div class="c-unit">Secs</div></div>
+    </div>
+  </div>
+
+  <a href="#details" class="cta-btn"><span>🎂</span> See the Details</a>
+
+  <div class="scroll-hint">
+    <span>Scroll</span>
+    <div class="scroll-line"></div>
+  </div>
+</section>
+
+<!-- ─── DETAILS ─── -->
+<section class="details" id="details">
+  <div class="detail-card">
+    <span class="card-icon">📅</span>
+    <div class="card-title">Date</div>
+    <div class="card-value">June 6th</div>
+    <div class="card-sub">Friday Night → Saturday</div>
+  </div>
+  <div class="detail-card">
+    <span class="card-icon">🕛</span>
+    <div class="card-title">Time</div>
+    <div class="card-value">12:00 AM</div>
+    <div class="card-sub">Midnight sharp — be there!</div>
+  </div>
+  <div class="detail-card">
+    <span class="card-icon">🎊</span>
+    <div class="card-title">Dress Code</div>
+    <div class="card-value">Festive & Fun</div>
+    <div class="card-sub">Wear something that sparkles</div>
+  </div>
+  <div class="detail-card">
+    <span class="card-icon">🥂</span>
+    <div class="card-title">Vibe</div>
+    <div class="card-value">Celebrate Big</div>
+    <div class="card-sub">Good music, great people</div>
+  </div>
+</section>
+
+<!-- ─── MESSAGE ─── -->
+<section class="message-section">
+  <p class="section-eyebrow">✦ A Special Note ✦</p>
+  <p class="message-text">
+    "Life is short. <strong>Celebrate every year</strong> like it's your last chance to dance under the stars.
+    Join us as we honor <strong>Ali Hany</strong> — an unforgettable night begins at <strong>midnight</strong>."
+  </p>
+</section>
+
+<!-- ─── RSVP ─── -->
+<section class="rsvp-section">
+  <div class="rsvp-title">RSVP NOW</div>
+  <p class="rsvp-sub">Let us know you're coming before it's too late 🎉</p>
+  <div class="rsvp-buttons">
+    <button class="rsvp-yes" onclick="openModal('yes')">🙌 I'll Be There!</button>
+    <button class="rsvp-no" onclick="openModal('no')">Maybe Later</button>
+  </div>
+</section>
+
+<!-- Modal -->
+<div class="modal-overlay" id="modal">
+  <div class="modal">
+    <span class="modal-icon" id="modalIcon">🎉</span>
+    <div class="modal-title" id="modalTitle">Awesome!</div>
+    <p class="modal-text" id="modalText">We can't wait to celebrate with you! Get ready for a night to remember.</p>
+    <button class="modal-close" onclick="closeModal()">Got it!</button>
+  </div>
+</div>
+
+<footer>
+  ✦ Ali Hany's Birthday Bash · June 6 · 12 AM ✦
+</footer>
+
+<script>
+// ─── CURSOR ───
+const cursor = document.getElementById('cursor');
+const ring   = document.getElementById('cursorRing');
+let mx=0,my=0, rx=0,ry=0;
+document.addEventListener('mousemove', e => { mx=e.clientX; my=e.clientY; cursor.style.left=mx+'px'; cursor.style.top=my+'px'; });
+(function animRing(){
+  rx+=(mx-rx)*0.12; ry+=(my-ry)*0.12;
+  ring.style.left=rx+'px'; ring.style.top=ry+'px';
+  requestAnimationFrame(animRing);
+})();
+
+// ─── PARTICLES ───
+const canvas = document.getElementById('particles');
+const ctx = canvas.getContext('2d');
+let W,H;
+const colors = ['#f5c842','#9b59f7','#ff4fa3','#00e5c3','#ffffff'];
+let pts = [];
+function resize(){ W=canvas.width=window.innerWidth; H=canvas.height=window.innerHeight; }
+resize(); window.addEventListener('resize', resize);
+for(let i=0;i<80;i++) pts.push({
+  x:Math.random()*2000, y:Math.random()*1200,
+  vx:(Math.random()-0.5)*0.3, vy:(Math.random()-0.5)*0.25,
+  r:Math.random()*2+0.5, c:colors[Math.floor(Math.random()*colors.length)],
+  a:Math.random()
+});
+(function animPts(){
+  ctx.clearRect(0,0,W,H);
+  pts.forEach(p=>{
+    p.x+=p.vx; p.y+=p.vy;
+    if(p.x<0) p.x=W; if(p.x>W) p.x=0;
+    if(p.y<0) p.y=H; if(p.y>H) p.y=0;
+    ctx.beginPath();
+    ctx.arc(p.x,p.y,p.r,0,Math.PI*2);
+    ctx.fillStyle=p.c;
+    ctx.globalAlpha=p.a*0.5;
+    ctx.fill();
+  });
+  ctx.globalAlpha=1;
+  requestAnimationFrame(animPts);
+})();
+
+// ─── COUNTDOWN ───
+function updateCountdown(){
+  const now = new Date();
+  // June 6, 12:00 AM
+  const year = now.getMonth() > 5 || (now.getMonth()===5 && now.getDate()>6) ? now.getFullYear()+1 : now.getFullYear();
+  const target = new Date(year, 5, 6, 0, 0, 0);
+  const diff = target - now;
+  if(diff<=0){
+    document.getElementById('cd-h').textContent='00';
+    document.getElementById('cd-m').textContent='00';
+    document.getElementById('cd-s').textContent='00';
+    return;
+  }
+  const h = Math.floor(diff/3600000);
+  const m = Math.floor((diff%3600000)/60000);
+  const s = Math.floor((diff%60000)/1000);
+  document.getElementById('cd-h').textContent=String(h).padStart(2,'0');
+  document.getElementById('cd-m').textContent=String(m).padStart(2,'0');
+  document.getElementById('cd-s').textContent=String(s).padStart(2,'0');
+}
+updateCountdown(); setInterval(updateCountdown,1000);
+
+// ─── MODAL ───
+function openModal(type){
+  const m = document.getElementById('modal');
+  if(type==='yes'){
+    document.getElementById('modalIcon').textContent='🎉';
+    document.getElementById('modalTitle').textContent='You\'re In!';
+    document.getElementById('modalText').textContent='Amazing! We cannot wait to celebrate Ali Hany with you at midnight. It\'s going to be legendary!';
+    confettiBurst();
+  } else {
+    document.getElementById('modalIcon').textContent='😢';
+    document.getElementById('modalTitle').textContent='Oh No!';
+    document.getElementById('modalText').textContent='We\'ll miss you! If you change your mind, the party starts at 12 AM on June 6th. The more the merrier!';
+  }
+  m.classList.add('open');
+}
+function closeModal(){ document.getElementById('modal').classList.remove('open'); }
+document.getElementById('modal').addEventListener('click', e=>{ if(e.target===document.getElementById('modal')) closeModal(); });
+
+// ─── CONFETTI ───
+function confettiBurst(){
+  const confettiColors = ['#f5c842','#9b59f7','#ff4fa3','#00e5c3','#ff6b6b','#fff'];
+  for(let i=0;i<80;i++){
+    const el = document.createElement('div');
+    el.className='confetti-piece';
+    const angle = Math.random()*360;
+    const dist  = 200+Math.random()*400;
+    el.style.cssText=`
+      left:${window.innerWidth/2}px;
+      top:${window.innerHeight/2}px;
+      background:${confettiColors[Math.floor(Math.random()*confettiColors.length)]};
+      border-radius:${Math.random()>0.5?'50%':'2px'};
+      width:${6+Math.random()*8}px;
+      height:${6+Math.random()*8}px;
+      --dx:${Math.cos(angle/180*Math.PI)*dist}px;
+      --dy:${Math.sin(angle/180*Math.PI)*dist}px;
+      --rot:${Math.random()*720}deg;
+      animation-duration:${0.8+Math.random()*0.8}s;
+    `;
+    document.body.appendChild(el);
+    setTimeout(()=>el.remove(), 1800);
+  }
+}
+
+// ─── SCROLL REVEAL ───
+const observer = new IntersectionObserver((entries)=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){
+      e.target.style.opacity='1';
+      e.target.style.transform='translateY(0)';
+    }
+  });
+},{threshold:0.15});
+document.querySelectorAll('.detail-card,.message-text,.rsvp-title').forEach(el=>{
+  el.style.opacity='0';
+  el.style.transform='translateY(30px)';
+  el.style.transition='opacity 0.7s ease, transform 0.7s ease';
+  observer.observe(el);
+});
+</script>
+</body>
+</html>
